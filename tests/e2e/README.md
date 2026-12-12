@@ -15,8 +15,8 @@ From the repository root:
 
 ```bash
 npm install
-npm install --prefix e2e
-npx --prefix e2e playwright install chromium
+npm install --prefix tests/e2e
+npx --prefix tests/e2e playwright install chromium
 supabase start
 ```
 
@@ -34,7 +34,7 @@ export ENABLE_DEV_SEED_ACCOUNT=true
 export CRON_SECRET=e2e-local-cron-secret
 export E2E_CRON_SECRET=e2e-local-cron-secret
 
-npm --prefix e2e test
+npm --prefix tests/e2e test
 ```
 
 The Playwright config starts the root Next.js development server automatically on `127.0.0.1:3000`.
@@ -67,7 +67,7 @@ The critical-flow suite covers:
 - album creation from the upload screen
 - a valid WAV upload through a mocked signed upload URL, mocked R2 PUT, AI check, and fingerprint endpoint
 
-Visual regression goldens live in `e2e/visual-baselines/`. CI compares Home, Profile, Pricing, Privacy Requests, Messages, and Upload against those committed PNGs with Playwright `toHaveScreenshot()`, allowing at most 0.5% changed pixels. CI never auto-updates the goldens. Current screenshots are still uploaded as 14-day artifacts for review.
+Visual regression goldens live in `tests/e2e/visual-baselines/`. CI compares Home, Profile, Pricing, Privacy Requests, Messages, and Upload against those committed PNGs with Playwright `toHaveScreenshot()`, allowing at most 0.5% changed pixels. CI never auto-updates the goldens. Current screenshots are still uploaded as 14-day artifacts for review.
 
 Stripe and Cloudflare R2 are never contacted by these tests. The browser requests are intercepted at the network boundary and their payloads are asserted. The actual WAV decode/upload browser path is kept on Chromium; the surrounding critical UI flows run in the scheduled Firefox/WebKit projects.
 

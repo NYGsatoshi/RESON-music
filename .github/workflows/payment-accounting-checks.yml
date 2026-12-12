@@ -8,8 +8,8 @@ on:
       - 'app/api/supports/**'
       - 'lib/payment/**'
       - 'supabase/migrations/**'
-      - '__tests__/payment/**'
-      - '__tests__/sql/**'
+      - 'tests/unit/payment/**'
+      - 'tests/sql/**'
       - 'package.json'
       - 'package-lock.json'
       - 'jest.config.cjs'
@@ -52,7 +52,7 @@ jobs:
       - name: 依存関係インストール
         run: npm ci
       - name: Support+単体回帰テスト
-        run: npm test -- --runInBand __tests__/payment/support-plus.test.ts
+        run: npm test -- --runInBand tests/unit/payment/support-plus.test.ts
       - name: TypeScript型検査
         run: npx tsc --noEmit
       - name: Support+会計migration統合テスト
@@ -65,4 +65,4 @@ jobs:
             postgres:16-alpine \
             psql -h 127.0.0.1 -U postgres -d postgres \
             -v ON_ERROR_STOP=1 \
-            -f __tests__/sql/support-plus-ledger.sql
+            -f tests/sql/support-plus-ledger.sql

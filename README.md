@@ -1,38 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RESON Music
 
-EU向け提供の準備状況と公開前の確認事項: [docs/eu-readiness.md](docs/eu-readiness.md)
+音楽配信・アーティスト支援プラットフォーム。Next.js App Router、TypeScript、Supabase を中心に実装しています。
 
-## Getting Started
+## ディレクトリ構成
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+.
+├── app/                 # ページ・API（Next.js App Router）
+│   ├── [locale]/        # 多言語対応UI
+│   └── api/             # サーバーAPI
+├── components/          # 共有UI
+├── lib/                 # ドメインロジック・外部サービス連携
+├── i18n/                # 国際化設定
+├── messages/            # 翻訳カタログ
+├── public/              # 静的アセット
+├── tests/               # アプリケーションのテスト
+│   ├── unit/            # Jest（機能別）
+│   ├── sql/             # DB統合テスト
+│   └── e2e/             # Playwright（独立パッケージ）
+│       ├── specs/       # E2Eテスト
+│       └── visual-baselines/
+├── storybook/           # UIカタログ・コンポーネントテスト
+├── supabase/            # DB設定・マイグレーション
+├── scripts/             # 開発・ビルド補助
+├── docs/                # 技術文書
+└── .github/workflows/   # CI/CD
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ローカル開発
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Node.js 20 以上を使用します。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+npm run dev
+```
 
-## Learn More
+ブラウザで http://localhost:3000 を開きます。認証・データベース等を使用するには、対応するサービスのローカル環境と環境変数を設定してください。
 
-To learn more about Next.js, take a look at the following resources:
+## 検証
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run typecheck
+npm test -- --runInBand
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Playwright E2E の実行手順](tests/e2e/README.md)
+- [SQL統合テスト](tests/sql/)：決済・会計マイグレーションの回帰検証（GitHub Actions の決済・会計チェックで実行）。
+- [Storybook](storybook/README.md)：独立したUIカタログとコンポーネントテスト。
 
-## Deploy on Vercel
+## 技術文書
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [EU向け提供の準備状況](docs/eu-readiness.md)
+- [国際化](docs/i18n.md)
+- [オフライン再生](docs/offline-playback.md)
+- [二次元音楽メタデータ](docs/two-dimensional-music.md)
+- [実装コンテキスト](CLAUDE.md)
+- [セキュリティポリシー](SECURITY.md)

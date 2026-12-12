@@ -1051,30 +1051,35 @@ app/(artist)/report/page.tsx：/api/artist/report を再利用し、月選択タ
 ```
 /
 ├── app/
-│   ├── (auth)/              # ログイン・登録・メール認証
-│   ├── (player)/            # リスナー向けUI
-│   │   ├── search/          # 文脈検索
-│   │   └── explore/         # 探索モード
-│   ├── (artist)/            # アーティスト向け
-│   │   ├── dashboard/       # 収益・スコア確認
-│   │   ├── upload/          # 楽曲アップロード
-│   │   └── report/          # 月次レポート
-│   ├── (admin)/             # 審査・管理
-│   └── api/
-│       ├── stripe/          # webhook（冪等実装必須）
-│       ├── distribution/    # 分配計算API
-│       ├── search/          # 文脈検索（Claude Haiku）
-│       ├── fraud/           # 不正検知
-│       └── payout/          # 出金処理
-├── lib/
-│   ├── supabase/            # client / server
+│   ├── [locale]/
+│   │   ├── (auth)/          # ログイン・登録
+│   │   ├── (player)/        # リスナー向けUI
+│   │   ├── (artist)/        # アーティスト向けUI
+│   │   └── (admin)/         # 審査・管理
+│   └── api/                 # APIルート
+├── components/              # 共有UIコンポーネント
+├── lib/                     # 機能別ビジネスロジック・外部サービス連携
 │   ├── distribution/        # 分配計算ロジック（厚くテスト）
-│   ├── search/              # LLM + pgvector
-│   ├── audio/               # R2 + AcoustID
-│   ├── fraud/               # 不正検知ロジック
-│   └── payout/              # 出金ロジック
+│   ├── payment/             # 決済
+│   ├── audio/               # 音源関連
+│   ├── fraud/               # 不正検知
+│   ├── payout/              # 出金ロジック
+│   └── supabase/            # client / server
+├── i18n/                    # 国際化設定
+├── messages/                # 翻訳カタログ
+├── public/                  # 静的アセット
+├── tests/
+│   ├── unit/                # Jest単体テスト
+│   ├── sql/                 # SQL統合テスト
+│   └── e2e/                 # 独立したPlaywrightパッケージ
+│       ├── specs/           # ブラウザテスト
+│       └── visual-baselines/ # 画像回帰テストの基準
+├── storybook/               # UIカタログ・コンポーネントテスト
 ├── supabase/
-│   └── migrations/
+│   └── migrations/          # DBマイグレーション
+├── scripts/                 # 開発・ビルド補助
+├── docs/                    # 技術文書
+├── .github/workflows/       # CI/CD
 └── CLAUDE.md
 ```
 

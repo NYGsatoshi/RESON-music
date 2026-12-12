@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { fileURLToPath } from 'node:url'
 
 const desktopChrome = { ...devices['Desktop Chrome'] }
 const crossBrowser = process.env.E2E_CROSS_BROWSER === 'true'
@@ -39,7 +40,7 @@ const crossBrowserProjects = crossBrowser
   : []
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './specs',
   timeout: 30_000,
   expect: {
     timeout: 5_000,
@@ -99,7 +100,7 @@ export default defineConfig({
   ],
   webServer: {
     command: webServerCommand,
-    cwd: '..',
+    cwd: fileURLToPath(new URL('../../', import.meta.url)),
     port: 3000,
     reuseExistingServer: !process.env.CI,
     stdout: 'pipe',
